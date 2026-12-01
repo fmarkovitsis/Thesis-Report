@@ -162,12 +162,16 @@ Regarding correlated features, I found the Pearson Correlation Coefficient to be
 Another way to identify which features could be safely dropped without major loss in predictive performance is by determining the importance of each feature. All of the frameworks used for their implementations of classical ML models provide tools for calculating feature importance, such as permutation feature importance, impurity-based importance, etc. Since these methods are model-dependent, they are discussed later on, after the models' implementations, in Section~\ref{pract-feature-eng}.
 
 \subsubsection{Principal Component Analysis (PCA)}
+\label{pca-subsub}
+
 
 Principal component analysis (PCA) aims to reduce the complexity of a given dataset by replacing its features with new, uncorrelated ones, named principal components, while attempting to retain as much useful information as possible. Mathematically, this means that the original data are projected to a lower dimensional subspace, in a way that variance of the projected data is maximized (as much as possible of the original variance is preserved) \cite{shlens2005pca}.
 
-I experimented with PCA, aiming to determine weather it achieves dimensionality reduction more efficiently than the rest of the methods tested throughout this study. This included testing different amounts of principal components, seeking for a sweet-spot between low count of principal components and high predictive accuracy. The results are discussed in !!!!!!!!!.
+I experimented with PCA, aiming to determine weather it achieves dimensionality reduction more efficiently than the rest of the methods tested throughout this study. This included testing different amounts of principal components, seeking for a sweet-spot between low count of principal components and high predictive accuracy. The results are discussed in~\ref{pca-ml-sub}.
 
 \subsubsection{Substituting Sun's and SCC's Roll, Pitch and Yaw with a Single Number}
+
+\label{azimuth-subsection}
 
 Among the attributes that were originally planned to be included in the datasets, there were a total of six regarding the sun-SCC geometry: the sun's and SCC's roll, pitch and yaw (RPY). Although some of them could be easily removed during the feature selection, it is possible to reduce all of them to a single feature, by replacing them with the relative azimuth angle between the sun and the SCC. 
 

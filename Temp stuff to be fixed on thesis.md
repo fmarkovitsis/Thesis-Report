@@ -1,0 +1,28 @@
+
+- [ ] explain better the avg(GRVI) vs avgG-avgR ... stuff 
+- [ ] explain the clustering etc that happened in order to find the better  grvi versions under diffuse light conditions. add the grvi maps, probably clustering (k means 2, 4, 6, 8 etc), means and stds and whatever. you can show examples too
+- [ ] in thesis structure, fix missing info on chapter 3 and add chapter 7. correct the info on 4-7
+- [x] feature 2.1 has a weird vertical line that can be erased
+- [x] in the start of chapter 5, add the link to the actual pre-processing chapter, say that ill analyse it later, and say a couple of words more
+- [x] fix the word pre-processing. in pdf: 5, 6, 13, 13, 33, 34, 41, 83
+- [ ] figure 5.2 needs to be redone using drawio
+- [x] find better images for the viewport vs SCC
+- [ ] present the file storing architecture at page 61, along with GRVI and Ground truth finding architecture
+- [x] generally add the marked features in 6
+- [ ] say the dataset creation better, i guess?
+- [ ] examine pages around p. 68 better
+- [ ] fix phrasing in 6.2.1, along with the examined datasets
+- [x] on 6.2.3 you have found the range, just slap it back there or something. mention the values post clustering and say that they are post clustering
+- [x] also, back on dataset creation, add the additional models decided to be part of all this
+- [ ] god save chapter 7
+- [ ] fix the "i selected tabular data as that is know to perform well for the selected architectures" part. the other way around happened
+- [ ] currently, i am only mentioning the factors that affect execution time on cpu and gpu. i should probably mention where time is spent:
+	- x time on execution
+	- y time on data transfers
+- [ ] either mention in the dataset/model testing part the performance of the models in the shadows, or mention somewhere that, in the "shadows" section, there will be a comprehensive review of them. this is important to mention, because in many cases, combined datasets have greater success rate than notrees
+- [ ] probably add what does rmse, mse and r2 mean in the ml chap
+- [x] explain why notrees-dl was selected as baseline
+- [ ] explain a bit better pca in chapter 6
+- [ ] explain a bit better the impact of shadows in both aoi and real in chapter 6
+- [ ] add front-back section in chapter 5
+- [ ] for the aoi datasets, add % rmse for clear and shadows

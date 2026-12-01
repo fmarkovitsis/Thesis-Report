@@ -633,7 +633,7 @@ With all the models being tuned to an accuracy - efficiency balance, I compared 
 
 Among the tested models, the best performing accuracy wise was the XGB, with a $RelativeRMSE$ of $4.892\%$ and $R^2$ of $0.911$. XGB had a relatively high inference time, comparitively to the other models. Nevertheless, it still remained within reasonable bounds. The model's memory footprint was also among the lowest tested, making the model a suitable candidate for hardware constrained environments. An even better balanced model was the LGBM, which for a slightly worse accuracy ($RelativeRMSE = 5.04\%$, $R^2 = 0.905$) required less than one thirteenth of the memory XGB required and had noticeably lower inference time. ET also performed well, with a slightly worse accuracy than the two best performing models, reasonable memory usage and a barely less inference time than LGBM. NN and RF were the worst performing models. NN was the fasters and smallest model, making it a considerable choise, depending on its performance on the rest of the datasets. RF was the fastest ensemble method, but its disproportionally large size makes it a non-viable option for this application.
 
-Despite the performance analysis on the $notrees-dl$ dataset, I also evaluated the models on three more datasets: $trees-dl$, $notrees-gt$ and $trees-gt$. Naturally, since the hyperparameter configurations and input size remained unchanged, the differences in the inference time and model sizes were minimal. The recorded $RelativeRMSE$ and $R^2$ on the test splits, after training on the respective training splits, are presented in Figure~\ref{perf-on-the-rest}.
+Apart from the performance analysis on the $notrees-dl$ dataset, I also evaluated the models on three more datasets: $trees-dl$, $notrees-gt$ and $trees-gt$. Naturally, since the hyperparameter configurations and input size remained unchanged, the differences in the inference time and model sizes were minimal. The recorded $RelativeRMSE$ and $R^2$ on the test splits, after training on the respective training splits, are presented in Figure~\ref{perf-on-the-rest}.
 
 \begin{figure}[htb]
     \centering
@@ -780,7 +780,7 @@ to the highest feature importance.}
     \label{feature-selection-ablation-dl}
 \end{figure}
 
-It can be seen that for the $notrees-dl$ dataset, LGBM actually became the best perfoming model in terms of accuracy, surpassing even vanilla XGB. Inference time and model size were also moderately reduced, making the model more efficient. The other two models also experienced visible changes, with ET's accuracy improving after $illumR$ was removed, but its computational speed declined vastly, whereas XGB's accuracy remained nearly unchanged, but its inference time was reduced.
+It can be seen that for the $notrees-dl$ dataset, LGBM actually became the best perfoming model in terms of accuracy after the removal of $illumG$ and $sunYaw$, surpassing even vanilla XGB. Inference time and model size were also moderately reduced, making the model more efficient. The other two models also experienced visible changes, with ET's accuracy improving after $illumR$ was removed, but its computational speed declined vastly, whereas XGB's accuracy remained nearly unchanged, but its inference time was reduced.
 
 For the $trees-dl-aoi$ dataset, the results were even less predictable. For starters, LGBM's accuracy slightly dropped after the removal of $sunYaw$, but its inference time dropped by more than $1ms$, making it the fastest model overall. XGB also experienced the same changes. ET's accuracy on the other hand began to decline after the removal of the second least important feature, but by the removal of the fourth it started increasing, becoming almost equal to the the XGB's accuracy and clearly surpassing the LGBM's accuracy, before any feature was dropped. Its inderence time increased by nearly $0.7ms$, but its size dropped from nearly $130MiB$ to just over $70MiB$ 
 
@@ -823,7 +823,7 @@ highest feature importance.}
 \label{permutation-importance-rankings-gt}
 \end{table}
 
-On Figure~\ref{feature-selection-ablation-gt}, the results of the ablation study for the $gt$ datasets are presented. The most accurate model for the $notrees-gt$ dataset was ET, barely outperforming XGB. ET also exhibited superior inference time, relatively to the rest of the models, while also achieving a model size of nearly $80MiB$, being almost $100MiB$ smaller than XGB. For the $trees-gt-aoi$ dataset, ET was again the most accurate model. Inderestingly, its $RelativeRMSE$ remained sub-$6\%$, even after the removal of six of its input features, although its fastest inference was for three removed features. Its $R^2$ also fluctuated around $0.925$. Naturally, the model's size kept decreasing with each feature removal, reaching a size of around $70MiB$ after the removal of six features.
+On Figure~\ref{feature-selection-ablation-gt}, the results of the ablation study for the $gt$ datasets are presented. The most accurate model for the $notrees-gt$ dataset was ET, barely outperforming XGB. ET also exhibited superior inference time, relatively to the rest of the models, while also achieving a model size of nearly $80MiB$, being almost $100MiB$ smaller than XGB. That said, LGBM's size still makes it a better option for a hardware-constrained platform. For the $trees-gt-aoi$ dataset, ET was again the most accurate model. Inderestingly, its $RelativeRMSE$ remained sub-$6\%$, even after the removal of six of its input features, although its fastest inference was for three removed features. Its $R^2$ also fluctuated around $0.925$. Naturally, the model's size kept decreasing with each feature removal, reaching a size of around $70MiB$ after the removal of six features.
 
 \begin{figure}[htb]
     \centering
@@ -891,3 +891,467 @@ On Figure~\ref{feature-selection-ablation-gt}, the results of the ablation study
     \caption{}
     \label{feature-selection-ablation-gt}
 \end{figure}
+
+\subsection{PCA}
+\label{pca-ml-sub}
+
+In Subsection~\ref{pca-subsub} I explained the benefits of using PCA for dimensionality reduction. This inspired an ablation study, similar to the one performed for feature selection. After I performed PCA, the next step was examining the how each of the principal components captures variance in the data. Similarly to the feature selection subsection, I performed this process for only two of the core datasets, this time $notrees-dl$ and $notrees-gt$, with the premise of applying it to the $gt$ datasets as well, in case of success. The cumulative explained variance ratios for the two datasets are illustrated in Figure~\ref{cumul-exp-var}
+
+
+\begin{figure}[htb]
+    \centering
+
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/cumul-exp-var-ntdl.png}
+        \caption{First image caption}
+        \label{cumul-exp-var-ntdl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/cumul-exp-var-ntgt.png}
+        \caption{Second image caption}
+        \label{cumul-exp-var-ntgt}
+    \end{subfigure}
+
+    \caption{Tblah blah blah}
+    \label{cumul-exp-var}
+\end{figure}
+
+
+With the cumulative explained variance ratios being over $99\%$ for both datasets for $8$ of the principal components, and over $90\%$ for $7$, removing the least important principal components was not expected to significantly affect the models' performance. That said, the results in Figure~\ref{pca-ablation-results} show that the models' performance plunged after the removal of two or more principal components. The removal of a single component did not have any noticeable impact on the models' accuracy, but there was also no improvement in their size. As this experiment focused mainly on predictive performance, there were no attempts of measuring inference time within it.
+
+
+\begin{figure}[htb]
+    \centering
+
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/pca-ntdl-rmse.png}
+        \caption{}
+        \label{pca-dl-rmse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/pca-ntdl-r2.png}
+        \caption{}
+        \label{pca-dl-r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/pca-ntdl-size.png}
+        \caption{}
+        \label{pca-dl-size}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/pca-ntgt-rmse.png}
+        \caption{}
+        \label{pca-gt-rmse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/pca-ntgt-r2.png}
+        \caption{}
+        \label{pca-gt-r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/pca-ntgt-size.png}
+        \caption{}
+        \label{pca-gt-size}
+    \end{subfigure}
+
+    \caption{}
+    \label{pca-ablation-results}
+\end{figure}
+
+With the experiment's results reviewed, it was apparent that dimensionality reduction through PCA is not particularly suitable for this task. Feature selection based on importance had already exhibited far superior results in boosting efficiency, without compromising accuracy.
+
+\subsection{Using Azimuth Angle Instead of Camera And Sun RPY}
+
+In Subsubsection~\ref{azimuth-subsection} there is a discussion on finding a possible way of reducing all features related to camera and sun orientation into a single feature, the azimuth angle. Having already identified several well-performing models, I decided to train them directly on the datasets where the azimuth angle was used, without any new attempt on hyperparameter tuning. I decided to proceed with this approach, since tuning the hyperparameters for each model on the new datasets would counter the goal of this experiment, which is reducing the model's complexity. I adapted all four datasets to include the azimuth angle, instead of the sun's and camera's RPY and trained the three selected models on them. The results are presented in Figure~\ref{perf-azimuth}.
+
+\begin{figure}[htb]
+    \centering
+    
+    \begin{minipage}{1\textwidth}
+    
+        \begin{subfigure}{0.48\linewidth}
+            \includegraphics[width=\linewidth]{images/relative_rmse_comparison.png}
+            \caption{}
+        \end{subfigure}
+        \hfill 
+        \begin{subfigure}{0.48\linewidth}
+            \includegraphics[width=\linewidth]{images/r2_comparison.png}
+            \caption{}
+        \end{subfigure}
+        
+        \vspace{1em}
+        
+        \begin{subfigure}{0.48\linewidth}
+            \includegraphics[width=\linewidth]{images/Single-example inference time.png}
+            \caption{}
+        \end{subfigure}
+        \hfill 
+        \begin{subfigure}{0.48\linewidth}
+            \includegraphics[width=\linewidth]{images/Model size comparison.png}
+            \caption{}
+        \end{subfigure}
+        
+        \caption{}
+        \label{perf-azimuth}
+        
+    \end{minipage}
+    
+\end{figure}
+
+
+It can be seen that, the size of the impact of swapping the original RPY features with the azimuth in the models' size is negledgible. There have been improvements in the inference time of the models, but due to the magnitude of error introduced by this change, these subtle enhancements cannot justsify the overall accuracy loss.
+
+Overall, with feature selection being the only well-performing dimensionality reduction technique for this dataset, I decided to move forward only with it. 
+
+\subsection{Currently Best Performing Models}
+
+After experimenting with different feature engineering methods, the ordering of best performing models on the different datasets changed. Not only the original goal of dimensionality reduction, which was to reduce the model size and inference time, was achieved, but also the models' accuracy was improved. These factors improving during the process of feature selection redefined which models provide a better accuracy and efficiency balance. 
+
+For the $notrees-dl$ dataset, the best performing model initially was decided to be the LGBM. LGBM had a $RelativeRMSE$ of $5.04\%$ and an $R^2$ of $0.905$, being slightly worse than the XGB model, which achieved $4.89\%$ and $0.911$ respectively. That said, both its size ($10.67 MiB$) and its inference time ($0.5 ms$) were far superior than XGB's. During the ablation study though, LGBM's performance improved even further with the removal of the $illumG$ and $sunYaw$ features, becoming clearly the best performing model for the $notrees-dl$ dataset. The performance metrics for the new LGBM model are:
+
+\begin{itemize}
+    \item $RelativeRMSE$: $4.89\%$ (from $5.04\%$)
+    \item $R^2$: $0.92$ (from $0.905$)
+    \item Model Size: $10.67 MiB$ (remained the same)
+    \item Inference Time for a single example: $0.482 ms$ (from $0.5 ms$)
+\end{itemize}
+
+For the $trees-dl-aoi$ dataset, the best performing model was the XGB model, which achieved a $RelativeRMSE$ of $4.951\%$ and an $R^2$ of $0.908$. However, during the ablation study, ET achieved a $RelativeRMSE$ of $4.948\%$ and an $R^2$ of $0.908$ with the removal of one feature, being more than $40MiB$ smaller than XGB and needing nearly half the inference time for a single example. That said, after the removal of six features ($illumR$, $illumG$, $sunPitch$, $sunYaw$, $meanRefG$, $meanRefR$), ET's performance remained relatively unchanged, with its $RelativeRMSE$ increasing only by less than $0.1\%$ and $R^2$ decreasing by $0.002$. This time, the model's size was half the original size of the XGB model, having still a really low inference time. Analytically:
+
+\begin{itemize}
+    \item $RelativeRMSE$: $5.014346715\%$ (from $4.951\%$)
+    \item $R^2$: $0.906$ (from $0.908$)
+    \item Model Size: $71.188 MiB$ (from $140.894 MiB$)
+    \item Inference Time for a single example: $0.473 ms$ (from $0.766 ms$)
+\end{itemize}
+
+$notrees-gt$ was the dataset where all models performed the worst, with LGBM having a $RelativeRMSE$ of $6.785\%$, being barely worse from the XGB model, but having faster inference time and smaller model size. Although ET achieved the smallest $RelativeRMSE$ for nearly the shortest inference time, after the removal of $illumR$, LGBM still achieved a competitive $RelativeRMSE$ and inference time after the removal of $illumG$ and $sunYaw$, having a fraction of the memory footprint of the rest. Therefore, it was selected as the final model for this dataset. Its metrics are:
+
+\begin{itemize}
+    \item $RelativeRMSE$: $6.747\%$ (from $6.785\%$)
+    \item $R^2$: $0.894$ (from $0.893$)
+    \item Model Size: $10.54 MiB$ (from $10.67 MiB$)
+    \item Inference Time for a single example: $0.511 ms$ (from $0.505 ms$)
+\end{itemize}
+
+Lastly, for the $trees-gt-aoi$ dataset, the initially most accurate model was ET, having a $RelativeRMSE$ of $5.786\%$, being nearly a full percentage point down from the rest of the models. After the removal of the same six features that were mentioned for the $trees-dl-aoi$ dataset, ET's performance remained relatively unchanged. Despite this change resulting in a $0.07 ms$ increase in inference time, the model's size was significantly reduced, making it a more efficient choice for deployment. As for the metrics:
+
+\begin{itemize}
+    \item $RelativeRMSE$: $5.919\%$ (from $5.786\%$)
+    \item $R^2$: $0.9183$ (from $0.922$)
+    \item Model Size: $71.3 MiB$ (from $128.4 MiB$)
+    \item Inference Time for a single example: $0.474 ms$ (from $0.424 ms$)
+\end{itemize}
+
+\section{Robustness Against Shadows}
+
+So far, by training models to the $trees$ datasets, I was aiming to, among other factors, create models that are more robust against shadows. Specifically, for the $aoi$ datasets, I was using the simplifying assumption that the illuminance is measured at a point close to one of the areas-of-interest. This way, I was able to provide accurate information to the model about the illuminance conditions at the studied areas. This information might be seeming irrelevant at first, since the inclusion of illuminance values were proven in several cases to deteriorate model performance, when they were included as featuers. However, illuminance values are used for the approximated calculation of the studied area's green- and red-band reflectance, which in most of the cases were the most important features for the models' performance.
+
+In a real-world application though, the illuminance values would not be measured directly at a scene that the camera captures, as that would require a separate rig to be deployed. Instead, it would be more practical to mount the light meter on the same rig as the camera, approximating the illuminance conditions at the scene. Despite the advantages in the simplicity of this implementation, this approach introduces a new source of error in the calculation of GRVI: the edge cases, during which there is no obstacle between the light meter and the sun while the camera is capturing a scene affected by the shadow of a tree, and vice versa. In these cases, if the green-red analogy of the measured illuminance and luminance changes between the bright and occluded areas, the calculated GRVI values will be distorted even further. This challenge is more thoroughly explained in~\ref{shadows-aff-grvi}. Models trained to the $real$ datasets are expected to be more robust against these edge cases, since the data included in them are affected by this source of error. 
+
+\subsection{Individual Models}
+
+The original approach was similar to the one described throughout the previous sections of this chapter, where individual models were trained to tackle all the challenged present in the training data. As mentioned in !!!!, there were two datasets that include this particular challenge: the $trees-dl-real$ and the $trees-gt-real$. The ET, XGB and LGBM models were trained to these two datasets and evaluated in their test splits, without any method of feature engineering applied. The test results are presented in Table~\ref{real-aoi-overall-performance}. Along with them, I included the results of the models trained to the raw $trees-dl-aoi$ and $trees-gt-aoi$ datasets, for the shake of comparison.
+
+\begin{table}[htb]
+    \centering
+    \caption{Overall predictive performance on the datasets
+    containing trees under different illuminance measurement
+    configurations.}
+    \label{real-aoi-overall-performance}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lcccccccc}
+        \toprule
+        & \multicolumn{2}{c}{trees-dl-aoi}
+        & \multicolumn{2}{c}{trees-gt-aoi}
+        & \multicolumn{2}{c}{trees-dl-real}
+        & \multicolumn{2}{c}{trees-gt-real} \\
+        \cmidrule(lr){2-3}
+        \cmidrule(lr){4-5}
+        \cmidrule(lr){6-7}
+        \cmidrule(lr){8-9}
+        Model
+        & RelRMSE (\%) & $R^2$
+        & RelRMSE (\%) & $R^2$
+        & RelRMSE (\%) & $R^2$
+        & RelRMSE (\%) & $R^2$ \\
+        \midrule
+        ET
+        & 5.1563 & 0.9003
+        & 5.5694 & 0.9277
+        & 5.0097 & 0.9095
+        & 5.9153 & 0.9206 \\
+        XGB
+        & 4.6802 & 0.9178
+        & 6.3543 & 0.9058
+        & 4.3328 & 0.9323
+        & 5.6881 & 0.9266 \\
+        LGBM
+        & 5.1487 & 0.9006
+        & 6.7837 & 0.8927
+        & 4.9071 & 0.9132
+        & 6.3472 & 0.9086 \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+It can be seen that the models trained to the $real$ datasets perform better than the models trained to the $aoi$ datasets. Although the precise reason for this outcome is not entirely clear, it could be attributed to the fact that the $real$ datasets contain more diverse and realistic variations in lighting conditions, which helps the models generalize better. Despite the promissing performance though, a secondary architecture was yet to be tested, aiming to further boost the prediction accuracy for scenarios where shadows are present.
+
+\subsection{Mixture of Experts}
+
+With single models already having a satisfactory performance while tackling both scenarios with and without shadows present, two reasonable questions arise: can we further improve the predictive performance by combining the strengths of multiple models: one trained to data with shadows present and one without? or does the strength of the individual models originate from the diverse scenarios they were trained on? To answer this, I aimed to construct an architecure consisted of two main models, one exhibiting the best performance when trained on data extracted from scenes where the simulated trees' crowns cast shadows on the studied area and one when trained on data without shadows. The evaluation of which scenario is present is performed by a third model, acting as a shadow detector, rerouting every time the input, depending on its prediction. The proposed architecture is illustrated in Figure~\ref{placeholder!!!}.
+
+\subsubsection{Shadow Classification Dataset Creation}
+
+The starting step for developing the aforementioned architecure was training a shadow classification model, which would serve as a gate between the two main models, directing the input to the appropriate model based on whether shadows are present or not. 
+
+To create this dataset, I exploited two factors. First, it is simple to identify samples where shadows are present in the $aoi$ dataset, since the measured illuminance values are way lower when shadows are present. Specifically, samples with shadows present tend to have single-digit illuminance values, while samples without shadows have illuminance values in the range of hundreds. Secondly, the $aoi$ and $real$ datasets contain practically the same samples in the same order, with the difference being that in the $real$ datasets, the associated illuminance values of each sample are shifted. With this in mind, I generated a "Shadow"/"No Shadow" label for each sample in the $aoi$ dataset and, subsequently, I transfered these labels to the corresponding samples in the $real$ dataset. By the end of this process, the developed datasets had the already discussed input features and two output features, one for the shadows classification task and one for the GRVI prediction task.
+
+\subsubsection{Shadows Classifier}
+
+For the gating model, I trained re-tuned versions of the best performing models from the previous sections, with the difference being that this time they are used as binary classifiers, rather than regression models. In order to re-tune the hyperparameters of the models, I used the same approach as for the previous sections: grid search. Initially, I performed grid search with all $10$ input features present. The best performing hyperparameter configurations were:
+
+\begin{itemize}
+    \raggedright
+    \item ET: \mbox{$n\_estimators = 50$},
+        \mbox{$max\_depth = 21$},
+        \mbox{$min\_samples\_leaf = 4$},
+        \mbox{$max\_features = 1.0$}
+        (same as the regressor)
+    \item XGB: \mbox{$n\_estimators = 400$},
+        \mbox{$max\_depth = 15$},
+        \mbox{$min\_child\_weight = 3$}
+    \item LGBM: \mbox{$n\_estimators = 200$},
+        \mbox{$min\_child\_samples = 7$},
+        \mbox{$num\_leaves = 255$},
+        \mbox{$colsample\_bytree = 0.7$}
+\end{itemize}
+
+The next step was to further optimize the shadow classification models by selecting the most informative features. Following the same permutation importance - ablation study pipeline discussed earlier on lead to the results presented in Figure~\ref{shcl-results}.
+
+\begin{figure}[htb]
+    \centering
+
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/shadows-classifier-accuracy.png}
+        \caption{First image caption}
+        \label{shcl-acc}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/shadows-classifier-size.png}
+        \caption{First image caption}
+        \label{shcl-size}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/shadows-classifier-inference-time.png}
+        \caption{Second image caption}
+        \label{shcl-inf-t}
+    \end{subfigure}
+
+    \caption{Tblah blah blah}
+    \label{shcl-results}
+\end{figure}
+
+It can be seen that the best performing classification model was by far the XGB classifier, balancing all important aspects, being high accuracy, small model size and low inference time. The best performing model conifuration achieved an accuracy of $97.487\%$ after the removal of the three least important features ($grviIn$, $sunYaw$ and $illumR$). That said, for this configuration, it can be seen that there was a spike in inference time. Therefore, I opted for the second most accurate configuration, which achieved an accuracy of $97.415\%$ after the removal of only one feature ($grviIn$).
+
+\subsubsection{Expert Models for Bright Scene}
+
+Moving to the expert models, I decided to optimize first the bright scene expert models, specifically, one for the $dl-real$ dataset and one for the $gt-real$ dataset. The models I trained were the same three used for the other applications, with the same hyperparameter configurations as for the rest of the regression tasks. To train the models only for the samples where no shadows were present, I first split the dataset into training and testing sets, and then filtered out the samples with shadows where the shadow label was not zero. The results of the ablation study for both the $dl$ and $gt$ datasets can be seen at Figure~\ref{ns-real-abl}.
+
+\begin{figure}[htb]
+    \centering
+
+    % First row: notrees-dl
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-dl-rmse.png}
+        \caption{Relative RMSE}
+        \label{ns-dl-rmse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-dl-r2.png}
+        \caption{$R^2$}
+        \label{ns-dl-r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-dl-inf-time.png}
+        \caption{Inference time}
+        \label{ns-dl-inf-time}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-dl-size.png}
+        \caption{Model size}
+        \label{ns-dl-size}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    % Second row: trees-dl-aoi
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-gt-rmse.png}
+        \caption{Relative RMSE}
+        \label{ns-gt-rmse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-gt-r2.png}
+        \caption{$R^2$}
+        \label{ns-gt-r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-gt-inf-time.png}
+        \caption{Inference time}
+        \label{ns-gt-inf-time}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ns-gt-size.png}
+        \caption{Model size}
+        \label{ns-gt-size}
+    \end{subfigure}
+
+    \caption{}
+    \label{ns-real-abl}
+\end{figure}
+
+For the $dl$ dataset, XGB was the best performing model, beating LGBM by $0.4\%$ in $RelativeRMSE$. That said, I decided to move forward with LGBM (no features removed) for this dataset, due to its superior inference time and model size. For the no-shadows $gt$ dataset, I selected ET, as it was the clearly best performing model, balancing low $RelativeRMSE$ with the fastest inference time and moderate model size. Specifically, ET achieved a $RelativeRMSE$ of $5.312\%$ after the removal of $illumG$ and $sunPitch$. The specific metrics for the two selected models are:
+
+\begin{itemize}
+    \item trees-dl-real-no-shadows: \textbf{LGBM}:
+    \begin{itemize}
+        \item $RelativeRMSE$: $4.54\%$
+        \item $R^2$: $0.928$
+        \item Model size: $10.604MiB$
+        \item Inference time for a single example: $0.395ms$
+    \end{itemize}
+    \item trees-gt-real-no-shadows: \textbf{ET}:
+    \begin{itemize}
+        \item $RelativeRMSE$: $5.312\%$
+        \item $R^2$: $0.938$
+        \item Model size: $53.398MiB$
+        \item Inference time for a single example: $0.332ms$
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Expert Models for Shadow Scenes}
+
+With the expert models for the clear-sky scenes established, I proceeded to develop models specifically for shadow scenes. For the training and testing of these models, I used the same datasets as before, this time using the filtered shadow data. The results are presented in Figure~\ref{ts-real-abl}.
+
+\begin{figure}[htb]
+    \centering
+
+    % First row: notrees-dl
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-dl-rmse.png}
+        \caption{Relative RMSE}
+        \label{ts-dl-rmse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-dl-r2.png}
+        \caption{$R^2$}
+        \label{ts-dl-r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-dl-inf-time.png}
+        \caption{Inference time}
+        \label{ts-dl-inf-time}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-dl-size.png}
+        \caption{Model size}
+        \label{ts-dl-size}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    % Second row: trees-dl-aoi
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-gt-rmse.png}
+        \caption{Relative RMSE}
+        \label{ts-gt-rmse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-gt-r2.png}
+        \caption{$R^2$}
+        \label{ts-gt-r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-gt-inf-time.png}
+        \caption{Inference time}
+        \label{ts-gt-inf-time}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.245\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ts-gt-size.png}
+        \caption{Model size}
+        \label{ts-gt-size}
+    \end{subfigure}
+
+    \caption{}
+    \label{ts-real-abl}
+\end{figure}
+
+Here, the LGBM model with no removed features was apparently the overall best performing for both the $dl$ and $gt$ datasets. The analytical performance metrics were:
+
+\begin{itemize}
+    \item trees-dl-real-shadows: \textbf{LGBM}:
+    \begin{itemize}
+        \item $RelativeRMSE$: $3.512\%$
+        \item $R^2$: $0.95$
+        \item Model size: $10.628 MiB$
+        \item Inference time for a single example: $0.393 ms$
+    \end{itemize}
+    \item trees-gt-real-shadows: \textbf{LGBM}:
+    \begin{itemize}
+        \item $RelativeRMSE$: $3.312\%$
+        \item $R^2$: $0.972$
+        \item Model size: $10.598MiB$
+        \item Inference time for a single example: $0.4ms$
+    \end{itemize}
+\end{itemize}

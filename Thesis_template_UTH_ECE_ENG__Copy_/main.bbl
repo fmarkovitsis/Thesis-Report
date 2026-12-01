@@ -479,6 +479,11 @@ Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
 \newblock In {\em Advances in Neural Information Processing Systems},
   volume~30, pages 3146--3154. Curran Associates, Inc., 2017.
 
+\bibitem{sklearn_permutation_importance}
+{Scikit-learn Developers}.
+\newblock Permutation feature importance.
+\newblock Scikit-learn Documentation.
+
 \bibitem{goossens93}
 M.~Goossens, F.~Mittelbach, and A.~Samarin.
 \newblock {\em The LaTeX Companion}.

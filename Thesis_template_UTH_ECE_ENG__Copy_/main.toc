@@ -92,19 +92,29 @@
 \contentsline {subsection}{\numberline {7.2.6}Tuned Models Comparison and Selection for Further Stages}{96}{subsection.7.2.6}%
 \contentsline {section}{\numberline {7.3}Practical Application of Feature Engineering}{98}{section.7.3}%
 \contentsline {subsection}{\numberline {7.3.1}Feature Selection}{99}{subsection.7.3.1}%
-\contentsline {chapter}{\numberline {8}Συμπεράσματα}{103}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Σύνοψη και συμπεράσματα}{103}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Μελλοντικές επεκτάσεις}{103}{section.8.2}%
-\contentsline {chapter}{Bibliography}{105}{chapter*.84}%
-\contentsline {chapter}{APPENDICES}{115}{section*.85}%
-\contentsline {chapter}{\numberline {A}Τίτλος Παραρτήματος }{117}{chapter.9}%
-\contentsline {section}{\numberline {A.1}Δυνατότητες του \LaTeX }{117}{section.9.1}%
-\contentsline {subsection}{\numberline {A.1.1}Πίνακες}{117}{subsection.9.1.1}%
-\contentsline {subsection}{\numberline {A.1.2}Διαγράμματα - Γραφικές παραστάσεις}{118}{subsection.9.1.2}%
-\contentsline {subsection}{\numberline {A.1.3}Σχήματα}{118}{subsection.9.1.3}%
-\contentsline {subsection}{\numberline {A.1.4}Μαθηματικές εκφράσεις}{119}{subsection.9.1.4}%
-\contentsline {subsection}{\numberline {A.1.5}Αλγόριθμοι}{119}{subsection.9.1.5}%
-\contentsline {subsection}{\numberline {A.1.6}Θεωρήματα, Πορίσματα, Ορισμοί, κλπ.}{120}{subsection.9.1.6}%
-\contentsline {subsection}{\numberline {A.1.7}Απαριθμήσεις}{120}{subsection.9.1.7}%
-\contentsline {subsection}{\numberline {A.1.8}Είδη πηγών στις αναφορές}{120}{subsection.9.1.8}%
-\contentsline {chapter}{\numberline {B}Τίτλος 2ου Παραρτήματος}{123}{chapter.10}%
+\contentsline {subsection}{\numberline {7.3.2}PCA}{101}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}Using Azimuth Angle Instead of Camera And Sun RPY}{102}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Currently Best Performing Models}{104}{subsection.7.3.4}%
+\contentsline {section}{\numberline {7.4}Robustness Against Shadows}{106}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Individual Models}{107}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Mixture of Experts}{108}{subsection.7.4.2}%
+\contentsline {subsubsection}{Shadow Classification Dataset Creation}{108}{section*.88}%
+\contentsline {subsubsection}{Shadows Classifier}{109}{section*.89}%
+\contentsline {subsubsection}{Expert Models for Bright Scene}{110}{section*.91}%
+\contentsline {subsubsection}{Expert Models for Shadow Scenes}{111}{section*.93}%
+\contentsline {chapter}{\numberline {8}Συμπεράσματα}{113}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Σύνοψη και συμπεράσματα}{113}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Μελλοντικές επεκτάσεις}{113}{section.8.2}%
+\contentsline {chapter}{Bibliography}{115}{chapter*.95}%
+\contentsline {chapter}{APPENDICES}{125}{section*.96}%
+\contentsline {chapter}{\numberline {A}Τίτλος Παραρτήματος }{127}{chapter.9}%
+\contentsline {section}{\numberline {A.1}Δυνατότητες του \LaTeX }{127}{section.9.1}%
+\contentsline {subsection}{\numberline {A.1.1}Πίνακες}{127}{subsection.9.1.1}%
+\contentsline {subsection}{\numberline {A.1.2}Διαγράμματα - Γραφικές παραστάσεις}{128}{subsection.9.1.2}%
+\contentsline {subsection}{\numberline {A.1.3}Σχήματα}{128}{subsection.9.1.3}%
+\contentsline {subsection}{\numberline {A.1.4}Μαθηματικές εκφράσεις}{129}{subsection.9.1.4}%
+\contentsline {subsection}{\numberline {A.1.5}Αλγόριθμοι}{129}{subsection.9.1.5}%
+\contentsline {subsection}{\numberline {A.1.6}Θεωρήματα, Πορίσματα, Ορισμοί, κλπ.}{130}{subsection.9.1.6}%
+\contentsline {subsection}{\numberline {A.1.7}Απαριθμήσεις}{130}{subsection.9.1.7}%
+\contentsline {subsection}{\numberline {A.1.8}Είδη πηγών στις αναφορές}{130}{subsection.9.1.8}%
+\contentsline {chapter}{\numberline {B}Τίτλος 2ου Παραρτήματος}{133}{chapter.10}%

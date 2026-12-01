@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.2) (preloaded format=xelatex 2026.9.17)  28 NOV 2026 00:51
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.2) (preloaded format=xelatex 2026.9.17)  30 NOV 2026 21:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1763,20 +1763,20 @@ File: images/correlation_trees-dl-aoi.png Graphic file (type bmp)
 [68] [69] [70] [71] [72]
 File: images/before_standard_scaling.png Graphic file (type bmp)
 <images/before_standard_scaling.png>
-LaTeX Info: Redefining \anw@print on input line 321.
-LaTeX Info: Redefining \anw@print on input line 321.
-LaTeX Info: Redefining \anw@print on input line 321.
-LaTeX Info: Redefining \anw@print on input line 321.
+LaTeX Info: Redefining \anw@print on input line 325.
+LaTeX Info: Redefining \anw@print on input line 325.
+LaTeX Info: Redefining \anw@print on input line 325.
+LaTeX Info: Redefining \anw@print on input line 325.
 File: images/after_standard_scaling.png Graphic file (type bmp)
 <images/after_standard_scaling.png>
-LaTeX Info: Redefining \anw@print on input line 326.
-LaTeX Info: Redefining \anw@print on input line 326.
-LaTeX Info: Redefining \anw@print on input line 326.
-LaTeX Info: Redefining \anw@print on input line 326.
 LaTeX Info: Redefining \anw@print on input line 330.
 LaTeX Info: Redefining \anw@print on input line 330.
 LaTeX Info: Redefining \anw@print on input line 330.
 LaTeX Info: Redefining \anw@print on input line 330.
+LaTeX Info: Redefining \anw@print on input line 334.
+LaTeX Info: Redefining \anw@print on input line 334.
+LaTeX Info: Redefining \anw@print on input line 334.
+LaTeX Info: Redefining \anw@print on input line 334.
 ) [73]
 \openout2 = `chapter7.aux'.
 
@@ -1991,10 +1991,6 @@ LaTeX Info: Redefining \anw@print on input line 651.
 Underfull \vbox (badness 7814) has occurred while \output is active []
 
  [98]
-
-LaTeX Warning: Citation `sklearn_permutation_importance' on page 99 undefined o
-n input line 672.
-
 File: images/notrees-dl_relative_rmse.png Graphic file (type bmp)
 <images/notrees-dl_relative_rmse.png>
 LaTeX Info: Redefining \anw@print on input line 723.
@@ -2043,6 +2039,7 @@ LaTeX Info: Redefining \anw@print on input line 775.
 LaTeX Info: Redefining \anw@print on input line 775.
 LaTeX Info: Redefining \anw@print on input line 775.
 LaTeX Info: Redefining \anw@print on input line 775.
+
 [99] [100]
 File: images/notrees-gt_relative_rmse.png Graphic file (type bmp)
 <images/notrees-gt_relative_rmse.png>
@@ -2092,21 +2089,229 @@ LaTeX Info: Redefining \anw@print on input line 887.
 LaTeX Info: Redefining \anw@print on input line 887.
 LaTeX Info: Redefining \anw@print on input line 887.
 LaTeX Info: Redefining \anw@print on input line 887.
-) [101] [102]
+File: images/cumul-exp-var-ntdl.png Graphic file (type bmp)
+<images/cumul-exp-var-ntdl.png>
+LaTeX Info: Redefining \anw@print on input line 907.
+LaTeX Info: Redefining \anw@print on input line 907.
+LaTeX Info: Redefining \anw@print on input line 907.
+LaTeX Info: Redefining \anw@print on input line 907.
+File: images/cumul-exp-var-ntgt.png Graphic file (type bmp)
+<images/cumul-exp-var-ntgt.png>
+LaTeX Info: Redefining \anw@print on input line 914.
+LaTeX Info: Redefining \anw@print on input line 914.
+LaTeX Info: Redefining \anw@print on input line 914.
+LaTeX Info: Redefining \anw@print on input line 914.
+ [101]
+File: images/pca-ntdl-rmse.png Graphic file (type bmp)
+<images/pca-ntdl-rmse.png>
+LaTeX Info: Redefining \anw@print on input line 932.
+LaTeX Info: Redefining \anw@print on input line 932.
+LaTeX Info: Redefining \anw@print on input line 932.
+LaTeX Info: Redefining \anw@print on input line 932.
+File: images/pca-ntdl-r2.png Graphic file (type bmp)
+<images/pca-ntdl-r2.png>
+LaTeX Info: Redefining \anw@print on input line 939.
+LaTeX Info: Redefining \anw@print on input line 939.
+LaTeX Info: Redefining \anw@print on input line 939.
+LaTeX Info: Redefining \anw@print on input line 939.
+File: images/pca-ntdl-size.png Graphic file (type bmp)
+<images/pca-ntdl-size.png>
+LaTeX Info: Redefining \anw@print on input line 946.
+LaTeX Info: Redefining \anw@print on input line 946.
+LaTeX Info: Redefining \anw@print on input line 946.
+LaTeX Info: Redefining \anw@print on input line 946.
+File: images/pca-ntgt-rmse.png Graphic file (type bmp)
+<images/pca-ntgt-rmse.png>
+LaTeX Info: Redefining \anw@print on input line 955.
+LaTeX Info: Redefining \anw@print on input line 955.
+LaTeX Info: Redefining \anw@print on input line 955.
+LaTeX Info: Redefining \anw@print on input line 955.
+File: images/pca-ntgt-r2.png Graphic file (type bmp)
+<images/pca-ntgt-r2.png>
+LaTeX Info: Redefining \anw@print on input line 962.
+LaTeX Info: Redefining \anw@print on input line 962.
+LaTeX Info: Redefining \anw@print on input line 962.
+LaTeX Info: Redefining \anw@print on input line 962.
+File: images/pca-ntgt-size.png Graphic file (type bmp)
+<images/pca-ntgt-size.png>
+LaTeX Info: Redefining \anw@print on input line 969.
+LaTeX Info: Redefining \anw@print on input line 969.
+LaTeX Info: Redefining \anw@print on input line 969.
+LaTeX Info: Redefining \anw@print on input line 969.
+ [102]
+File: images/relative_rmse_comparison.png Graphic file (type bmp)
+<images/relative_rmse_comparison.png>
+LaTeX Info: Redefining \anw@print on input line 990.
+LaTeX Info: Redefining \anw@print on input line 990.
+LaTeX Info: Redefining \anw@print on input line 990.
+LaTeX Info: Redefining \anw@print on input line 990.
+File: images/r2_comparison.png Graphic file (type bmp)
+<images/r2_comparison.png>
+LaTeX Info: Redefining \anw@print on input line 995.
+LaTeX Info: Redefining \anw@print on input line 995.
+LaTeX Info: Redefining \anw@print on input line 995.
+LaTeX Info: Redefining \anw@print on input line 995.
+File: images/Single-example inference time.png Graphic file (type bmp)
+<images/Single-example inference time.png>
+LaTeX Info: Redefining \anw@print on input line 1002.
+LaTeX Info: Redefining \anw@print on input line 1002.
+LaTeX Info: Redefining \anw@print on input line 1002.
+LaTeX Info: Redefining \anw@print on input line 1002.
+File: images/Model size comparison.png Graphic file (type bmp)
+<images/Model size comparison.png>
+LaTeX Info: Redefining \anw@print on input line 1007.
+LaTeX Info: Redefining \anw@print on input line 1007.
+LaTeX Info: Redefining \anw@print on input line 1007.
+LaTeX Info: Redefining \anw@print on input line 1007.
+ [103] [104] [105] [106] [107]
+
+LaTeX Warning: Reference `placeholder!!!' on page 108 undefined on input line 1
+119.
+
+[108]
+File: images/shadows-classifier-accuracy.png Graphic file (type bmp)
+<images/shadows-classifier-accuracy.png>
+LaTeX Info: Redefining \anw@print on input line 1155.
+LaTeX Info: Redefining \anw@print on input line 1155.
+LaTeX Info: Redefining \anw@print on input line 1155.
+LaTeX Info: Redefining \anw@print on input line 1155.
+File: images/shadows-classifier-size.png Graphic file (type bmp)
+<images/shadows-classifier-size.png>
+LaTeX Info: Redefining \anw@print on input line 1162.
+LaTeX Info: Redefining \anw@print on input line 1162.
+LaTeX Info: Redefining \anw@print on input line 1162.
+LaTeX Info: Redefining \anw@print on input line 1162.
+File: images/shadows-classifier-inference-time.png Graphic file (type bmp)
+<images/shadows-classifier-inference-time.png>
+LaTeX Info: Redefining \anw@print on input line 1169.
+LaTeX Info: Redefining \anw@print on input line 1169.
+LaTeX Info: Redefining \anw@print on input line 1169.
+LaTeX Info: Redefining \anw@print on input line 1169.
+ [109]
+File: images/ns-dl-rmse.png Graphic file (type bmp)
+<images/ns-dl-rmse.png>
+LaTeX Info: Redefining \anw@print on input line 1190.
+LaTeX Info: Redefining \anw@print on input line 1190.
+LaTeX Info: Redefining \anw@print on input line 1190.
+LaTeX Info: Redefining \anw@print on input line 1190.
+File: images/ns-dl-r2.png Graphic file (type bmp)
+<images/ns-dl-r2.png>
+LaTeX Info: Redefining \anw@print on input line 1197.
+LaTeX Info: Redefining \anw@print on input line 1197.
+LaTeX Info: Redefining \anw@print on input line 1197.
+LaTeX Info: Redefining \anw@print on input line 1197.
+File: images/ns-dl-inf-time.png Graphic file (type bmp)
+<images/ns-dl-inf-time.png>
+LaTeX Info: Redefining \anw@print on input line 1204.
+LaTeX Info: Redefining \anw@print on input line 1204.
+LaTeX Info: Redefining \anw@print on input line 1204.
+LaTeX Info: Redefining \anw@print on input line 1204.
+File: images/ns-dl-size.png Graphic file (type bmp)
+<images/ns-dl-size.png>
+LaTeX Info: Redefining \anw@print on input line 1211.
+LaTeX Info: Redefining \anw@print on input line 1211.
+LaTeX Info: Redefining \anw@print on input line 1211.
+LaTeX Info: Redefining \anw@print on input line 1211.
+File: images/ns-gt-rmse.png Graphic file (type bmp)
+<images/ns-gt-rmse.png>
+LaTeX Info: Redefining \anw@print on input line 1221.
+LaTeX Info: Redefining \anw@print on input line 1221.
+LaTeX Info: Redefining \anw@print on input line 1221.
+LaTeX Info: Redefining \anw@print on input line 1221.
+File: images/ns-gt-r2.png Graphic file (type bmp)
+<images/ns-gt-r2.png>
+LaTeX Info: Redefining \anw@print on input line 1228.
+LaTeX Info: Redefining \anw@print on input line 1228.
+LaTeX Info: Redefining \anw@print on input line 1228.
+LaTeX Info: Redefining \anw@print on input line 1228.
+File: images/ns-gt-inf-time.png Graphic file (type bmp)
+<images/ns-gt-inf-time.png>
+LaTeX Info: Redefining \anw@print on input line 1235.
+LaTeX Info: Redefining \anw@print on input line 1235.
+LaTeX Info: Redefining \anw@print on input line 1235.
+LaTeX Info: Redefining \anw@print on input line 1235.
+File: images/ns-gt-size.png Graphic file (type bmp)
+<images/ns-gt-size.png>
+LaTeX Info: Redefining \anw@print on input line 1242.
+LaTeX Info: Redefining \anw@print on input line 1242.
+LaTeX Info: Redefining \anw@print on input line 1242.
+LaTeX Info: Redefining \anw@print on input line 1242.
+
+Overfull \hbox (19.5054pt too wide) in paragraph at lines 1250--1251
+\TU/TimesNewRoman(0)/m/n/12 dataset, I selected ET, as it was the clearly best 
+performing model, balancing low $\OML/cmm/m/it/12 RelativeRMSE$
+ []
+
+
+Overfull \hbox (36.58353pt too wide) in paragraph at lines 1250--1251
+\TU/TimesNewRoman(0)/m/n/12 with the fastest inference time and moderate model 
+size. Specifically, ET achieved a $\OML/cmm/m/it/12 RelativeRMSE$
+ []
+
+[110]
+File: images/ts-dl-rmse.png Graphic file (type bmp)
+<images/ts-dl-rmse.png>
+LaTeX Info: Redefining \anw@print on input line 1280.
+LaTeX Info: Redefining \anw@print on input line 1280.
+LaTeX Info: Redefining \anw@print on input line 1280.
+LaTeX Info: Redefining \anw@print on input line 1280.
+File: images/ts-dl-r2.png Graphic file (type bmp)
+<images/ts-dl-r2.png>
+LaTeX Info: Redefining \anw@print on input line 1287.
+LaTeX Info: Redefining \anw@print on input line 1287.
+LaTeX Info: Redefining \anw@print on input line 1287.
+LaTeX Info: Redefining \anw@print on input line 1287.
+File: images/ts-dl-inf-time.png Graphic file (type bmp)
+<images/ts-dl-inf-time.png>
+LaTeX Info: Redefining \anw@print on input line 1294.
+LaTeX Info: Redefining \anw@print on input line 1294.
+LaTeX Info: Redefining \anw@print on input line 1294.
+LaTeX Info: Redefining \anw@print on input line 1294.
+File: images/ts-dl-size.png Graphic file (type bmp)
+<images/ts-dl-size.png>
+LaTeX Info: Redefining \anw@print on input line 1301.
+LaTeX Info: Redefining \anw@print on input line 1301.
+LaTeX Info: Redefining \anw@print on input line 1301.
+LaTeX Info: Redefining \anw@print on input line 1301.
+File: images/ts-gt-rmse.png Graphic file (type bmp)
+<images/ts-gt-rmse.png>
+LaTeX Info: Redefining \anw@print on input line 1311.
+LaTeX Info: Redefining \anw@print on input line 1311.
+LaTeX Info: Redefining \anw@print on input line 1311.
+LaTeX Info: Redefining \anw@print on input line 1311.
+File: images/ts-gt-r2.png Graphic file (type bmp)
+<images/ts-gt-r2.png>
+LaTeX Info: Redefining \anw@print on input line 1318.
+LaTeX Info: Redefining \anw@print on input line 1318.
+LaTeX Info: Redefining \anw@print on input line 1318.
+LaTeX Info: Redefining \anw@print on input line 1318.
+File: images/ts-gt-inf-time.png Graphic file (type bmp)
+<images/ts-gt-inf-time.png>
+LaTeX Info: Redefining \anw@print on input line 1325.
+LaTeX Info: Redefining \anw@print on input line 1325.
+LaTeX Info: Redefining \anw@print on input line 1325.
+LaTeX Info: Redefining \anw@print on input line 1325.
+File: images/ts-gt-size.png Graphic file (type bmp)
+<images/ts-gt-size.png>
+LaTeX Info: Redefining \anw@print on input line 1332.
+LaTeX Info: Redefining \anw@print on input line 1332.
+LaTeX Info: Redefining \anw@print on input line 1332.
+LaTeX Info: Redefining \anw@print on input line 1332.
+ [111]) [112]
 \openout2 = `chapter_last.aux'.
 
  (chapter_last.tex
 Chapter 8.
-) [103
+) [113
 
 
 
 
-] (main.bbl [104
+] (main.bbl [114
 
 
 
-] [105] [106] [107] [108]
+] [115] [116] [117] [118]
 Underfull \hbox (badness 4144) in paragraph at lines 257--263
 []\TU/TimesNewRoman(0)/m/n/12 Dante Gama Dessavre and William Hicks.  Superchar
 ge Tree-Based Model
@@ -2137,7 +2342,7 @@ Underfull \hbox (badness 7064) in paragraph at lines 287--292
  [] [][][] [] [][][] [] [][][] [] [][][][][][][][] []
  []
 
-[109]
+[119]
 Underfull \hbox (badness 3354) in paragraph at lines 294--299
 []\TU/TimesNewRoman(0)/m/n/12 Quixel Megascans.  Lawn Grass.  []$[][][][][] [] 
 [] [] [][][] [] [][][] [] [][][] [] [][][][][][][][] []
@@ -2215,7 +2420,7 @@ Underfull \hbox (badness 4108) in paragraph at lines 352--356
  [] [] [][][][][][] [] [][][] [] [][][][][][][][] []
  []
 
-[110]
+[120]
 Underfull \hbox (badness 6380) in paragraph at lines 396--401
 []\TU/TimesNewRoman(0)/m/n/12 Google.  Machine learning crash course: Numerical
  data – normalization.
@@ -2239,16 +2444,16 @@ Underfull \hbox (badness 2253) in paragraph at lines 403--408
 2 .  scikit-learn documentation. Accessed: 2026-
  []
 
-[111] [112]) [113]
+[121] [122]) [123]
 \openout2 = `appendices.aux'.
 
- (appendices.tex [114
+ (appendices.tex [124
 
 
-]) [115]
+]) [125]
 \openout2 = `appA.aux'.
 
- (appA.tex [116
+ (appA.tex [126
 
 
 
@@ -2258,28 +2463,28 @@ Appendix A.
 LaTeX Info: Redefining \anw@print on input line 33.
 File: figures/grid_granularity.eps Graphic file (type eps)
 <figures/grid_granularity.eps>
-[117]
+[127]
 
-LaTeX Warning: Reference `dataconnection' on page 118 undefined on input line 4
+LaTeX Warning: Reference `dataconnection' on page 128 undefined on input line 4
 1.
 
 File: figures/quadtree.pdf Graphic file (type pdf)
 <use figures/quadtree.pdf>
 LaTeX Info: Redefining \anw@print on input line 50.
-[118]
+[128]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 83.
- [119] [120]) [121]
+ [129] [130]) [131]
 \openout2 = `appB.aux'.
 
- (appB.tex [122
+ (appB.tex [132
 
 
 
 
 ]
 Appendix B.
-) [123] (main.aux (acknowledgements.aux) (declaration_eng.aux)
+) [133] (main.aux (acknowledgements.aux) (declaration_eng.aux)
 (abstract_eng.aux) (abstract.aux) (abbreviations.aux) (chapter1.aux)
 (chapter2.aux) (chapter3.aux) (chapter4.aux) (chapter5.aux) (chapter6.aux)
 (chapter7.aux) (chapter_last.aux) (appendices.aux) (appA.aux) (appB.aux))
@@ -2291,19 +2496,16 @@ L3 programming layer <2026-03-20>
 
 LaTeX Warning: There were undefined references.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: CD33A15E124CCD6CB0BA94279D6AB64C;14777.
+(rerunfilecheck)             Checksum: CB15A3AF02EA91A2415AC9B0CEC29B3A;15915.
  ) 
 Here is how much of TeX's memory you used:
- 30439 strings out of 402807
- 603077 string characters out of 5445135
- 1258374 words of memory out of 5000000
- 58624 multiletter control sequences out of 15000+600000
+ 30785 strings out of 402807
+ 612477 string characters out of 5445135
+ 1261642 words of memory out of 5000000
+ 58939 multiletter control sequences out of 15000+600000
  639890 words of font info for 142 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  88i,13n,117p,1697b,1255s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (149 pages).
+Output written on main.pdf (159 pages).
